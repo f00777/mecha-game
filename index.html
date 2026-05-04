@@ -1,0 +1,119 @@
+<html>
+	<style>	
+		body{
+			background-color: #f0f0f0;
+			display: flex;
+			flex-direction: column;
+			align-items:center;
+			
+
+		}
+		#container{
+			display:flex;
+			flex-direction: column;
+			font-size: 30px;
+			max-width: 50vw;
+			align-items: center;
+			justify-content: center;
+		}	
+	</style>
+	<body>
+		<div id="container">
+			<h2 id=timer></h2>
+			<div id="main">
+			</div>
+			<div id="stats">
+			</div>
+		</div>
+	</body>
+	<script>
+		const words = [
+  "the", "of", "to", "and", "a", "in", "is", "it", "you", "that",
+  "he", "was", "for", "on", "are", "with", "as", "i", "his", "they",
+  "be", "at", "one", "have", "this", "from", "or", "had", "by", "hot",
+  "word", "but", "what", "some", "we", "can", "out", "other", "were", "all",
+  "there", "when", "up", "use", "your", "how", "said", "an", "each", "she",
+  "which", "do", "their", "time", "if", "will", "way", "about", "many", "then",
+  "them", "write", "would", "like", "so", "these", "her", "long", "make", "thing",
+  "see", "him", "two", "has", "look", "more", "day", "could", "go", "come",
+  "did", "number", "sound", "no", "most", "people", "my", "over", "know", "water",
+  "than", "call", "first", "who", "may", "down", "side", "been", "now", "find",
+  "any", "new", "work", "part", "take", "get", "place", "made", "live", "where",
+  "after", "back", "little", "only", "round", "man", "year", "came", "show", "every",
+  "good", "me", "give", "our", "under", "name", "very", "through", "just", "form",
+  "sentence", "great", "think", "say", "help", "low", "line", "differ", "turn", "cause",
+  "much", "mean", "before", "move", "right", "boy", "old", "too", "same", "tell",
+  "does", "set", "three", "want", "air", "well", "also", "play", "small", "end",
+			"put", "home", "read", "hand", "port", "large", "spell", "add", "even", "land"]
+		const main = document.getElementById("main");
+		const gameText = document.createElement('p');
+		const timer = document.getElementById("timer");
+		const stats = document.getElementById("stats");
+		const nWords = 100;
+		let started = false;
+		let finished = false;
+		let showingStats = false;
+		let startTime;
+		let finishTime;
+
+		var mainText = "";
+		for(let i=0; i<nWords; i++){
+			mainText = mainText +(words[Math.floor(Math.random()*words.length)]) + " ";
+		}
+
+		const characterLenght = mainText.length;
+
+		gameText.textContent = mainText;
+		main.appendChild(gameText);
+		
+		function changeText(e){
+			var secText = "";
+			const actualContent = gameText.textContent;
+			
+			if(actualContent.length == 0){
+				gameText.textContent = "Juego Finalizado";
+				finished = true;
+				finishTime = Date.now();
+				return;
+			}
+
+			if(started == false && finished == false){
+				started = true;
+				startTime = Date.now();
+			}
+
+			if(e.key == actualContent[0] && actualContent.length > 0){
+				for(let i=1; i<actualContent.length; i++){
+					secText = secText + actualContent[i];
+				}
+				gameText.textContent = secText;
+			}
+
+			if(finished && !showingStats){
+				showingStats = true;
+				const totalWords = document.createElement('h3');
+				totalWords.textContent = "Words: " + nWords;
+				const totalTime = document.createElement('h3');
+				totalTime.textContent = "Total Time: " + (finishTime - startTime)/1000 + "[s]";
+				const wpm = document.createElement('h3');
+				wpm.textContent = "WPM: " + Math.round(((nWords*60)/((finishTime-startTime)/1000)));
+				stats.appendChild(totalWords);
+				stats.appendChild(totalTime);
+				stats.appendChild(wpm);
+			}
+
+		}
+
+		window.addEventListener("keydown", changeText);
+
+		const intervalId = setInterval(()=>{
+			if(started && !finished){
+				timer.textContent = Math.round((Date.now() - startTime)/1000);
+			}
+		}, 1000)
+		
+		
+	</script>
+</html>
+
+
